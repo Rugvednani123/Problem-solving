@@ -317,7 +317,7 @@ while i < j:
 if not is_found:
     print(None)
     
-#majority element using two pointers    
+#majority element using hashmap  
 a =[1,2,2,1,1,1,1,1,3,4,10,1,5,6,7,8,2,2,2,1,2,2,1,2]
 d = {}
 for i in a:
@@ -328,5 +328,30 @@ for j in d:
     if d[j] > max_count:
         max_count = d[j]
         found = j
-print(found)                   
-  
+print(found)
+
+# first unique even number using hashmap                   
+class Solution(object):
+    def firstUniqueEven(self, nums):
+        d = {}
+        for i in nums:
+            d[i] = d.get(i,0)+1
+        for j in nums:
+            if d[j] == 1 and j % 2 == 0:
+                return j
+        return -1
+
+# first unique frequency using hashmap
+class Solution(object):
+    def firstUniqueFreq(self, nums):
+        d = {}
+        for i in nums:
+            d[i] = d.get(i,0)+1
+        freq = {}
+        for j in d:
+            freq[d[j]] = freq.get(d[j],0)+1
+        for k in nums:
+            if freq[d[k]] ==  1:
+                return k
+        return -1                                         
+         
